@@ -28,7 +28,16 @@ npm test         # unit and accessibility tests for the four demos
 
 To change the brand color, edit `--accent`, `--accent-glow`, `--panel-from` and `--panel-to` in `globals.css`.
 
-## Deploying
+## Branches and deploying
+
+| Branch | What it is |
+| --- | --- |
+| `prod` | The live site, https://kishangodhani.vercel.app. Changes arrive only by pull request from `dev`. |
+| `dev` | Work in progress. Vercel builds a preview link for every push. |
+| `feature/...`, `fix/...` | One branch per change, cut from `dev`, merged back into `dev` by pull request. |
+
+Every push and pull request runs lint, type check, tests and a build (GitHub Actions). A pull request
+into `prod` can only be merged once that check passes.
 
 Set the site's address with `NEXT_PUBLIC_SITE_URL=https://your-domain` in the host's settings
 (it defaults to `https://kishangodhani.vercel.app`). It is used for share previews and the sitemap.
