@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* Class-based dark mode, driven by next-themes on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Laptop screens that are wide but not tall: the hero tightens up so it still fits one screen. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 940px));
+@custom-variant shorter (@media (min-width: 64rem) and (max-height: 750px));
+
+:root {
+  --bg: #f3f1ec;
+  --card: #fbfaf7;
+  --card-soft: #efece6;
+  --ink: #10131f;
+  --muted: #5c6070;
+  --line: #dedbd3;
+  /* One brand colour: petrol teal. Change this block to re-colour the whole site. */
+  --accent: #0f5f6e;
+  --accent-glow: #2aa3b5;
+  --on-accent: #ffffff;
+  /* The hero panel uses these two in both themes. */
+  --panel-from: #116a7b;
+  --panel-to: #062a33;
+  /* Round arrow buttons. */
+  --chip: var(--panel-from);
+  --on-chip: #ffffff;
+  /* Colours that do not change with the theme: they sit on the teal panels and the always-dark footer. */
+  --paper: #fbfaf7;
+  --night: #10131f;
+  --footer: #0a1114;
+  --footer-ink: #f1f0ec;
+  --aqua: #9fe6f2;
+  --aqua-bright: #7fe0ee;
+  --live: #3fbf7f;
+  --live-bright: #7df0a8;
+}
+
+.dark {
+  --bg: #071216;
+  --card: #0d1c21;
+  --card-soft: #14282e;
+  --ink: #f1f0ec;
+  --muted: #9fb0b5;
+  --line: #1e353c;
+  --accent: #6fd0e0;
+}
+
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-soft: var(--card-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-glow: var(--accent-glow);
+  --color-on-accent: var(--on-accent);
+  --color-chip: var(--chip);
+  --color-on-chip: var(--on-chip);
+  --color-paper: var(--paper);
+  --color-night: var(--night);
+  --color-footer: var(--footer);
+  --color-footer-ink: var(--footer-ink);
+  --color-aqua: var(--aqua);
+  --color-aqua-bright: var(--aqua-bright);
+  --color-live: var(--live);
+  --color-live-bright: var(--live-bright);
+  --color-panel-from: var(--panel-from);
+  --color-panel-to: var(--panel-to);
+  --font-sans: var(--font-mona);
+  --font-mono: var(--font-martian);
+  --font-display: var(--font-shoulders);
+}
+
+html {
+  scroll-padding-top: 2rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/*
+ * Focus ring. In the base layer so a component can still replace it with its own (the code boxes do),
+ * and with no radius of its own: the outline follows each element's shape.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* On the teal panels and the dark footer the ring is white; the card inside the hero goes back to ink. */
+  .hero-panel :focus-visible,
+  #end footer :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .hero-card :focus-visible {
+    outline-color: var(--ink);
+  }
+}
+
+/* The hero panel keeps its brand colour in both themes. */
+.hero-panel {
+  background:
+    radial-gradient(60% 70% at 38% 42%, var(--accent-glow) 0%, transparent 70%),
+    linear-gradient(160deg, var(--panel-from) 0%, var(--panel-to) 100%);
+}
+
+/*
+ * Elements that animate in start hidden, so the server-rendered page does not
+ * flash before the animation takes over. Only when motion is allowed: with
+ * reduced motion (or no JavaScript, see <noscript> in layout) they stay visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal {
+    visibility: hidden;
+  }
+
+  /* On a first visit the intro curtain covers the page, so the hero can be painted under it straight away. */
+  html.intro .js-reveal {
+    visibility: visible;
+  }
+}
+
+/* ---------- Intro loader: first visit of a session only (see the script in layout) ---------- */
+.intro-overlay {
+  display: none;
+}
+
+html.intro .intro-overlay {
+  display: flex;
+}
+
+/*
+ * Before the script runs, only the first word shows. Without this the three words would sit on top of
+ * each other on a slow phone, and the first big paint would wait for JavaScript.
+ */
+.intro-word:not(:first-child) {
+  visibility: hidden;
+}
+
+/*
+ * Failsafe: if the scripts never run (blocked, failed download, very slow connection), nothing would lift
+ * the intro curtain or reveal the content. After 8 s without the "hydrated" class, CSS does both itself.
+ */
+@keyframes failsafe-show {
+  to {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes failsafe-hide {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+html:not(.hydrated) .js-reveal,
+html:not(.hydrated) .rv,
+html:not(.hydrated) .rw .wd {
+  animation: failsafe-show 0.4s 8s forwards;
+}
+
+html:not(.hydrated) .intro-overlay {
+  animation: failsafe-hide 0.4s 8s forwards;
+}
+
+/* ---------- Scroll reveals. The RevealObserver adds .in when an element enters the screen ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rv {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+
+  .rv.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Word-by-word rise: each word sits in a mask and slides up into it. */
+  .rw .wm {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .rw .wd {
+    display: inline-block;
+    transform: translateY(115%);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--d, 0) * 45ms);
+  }
+
+  .rw.in .wd {
+    transform: none;
+  }
+}
+
+/* ---------- Custom cursor (mouse only) ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s,
+    background-color 0.3s;
+}
+
+.cursor.on {
+  opacity: 1;
+}
+
+.cursor.link {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+}
+
+.cursor.lab {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--panel-from);
+  mix-blend-mode: normal;
+}
+
+.cursor span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor.lab span {
+  opacity: 1;
+}
+
+/* ---------- Skills marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Without motion the skills become a plain wrapped list, so none of them is cut off. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: auto;
+    padding-inline: 0.75rem;
+  }
+
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+
+  .marquee-track > ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-track.reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Playground: wrong-code shake ---------- */
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shake {
+    animation: shake 0.4s ease-in-out;
+  }
+}
