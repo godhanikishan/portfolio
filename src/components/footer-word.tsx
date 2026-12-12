@@ -10,7 +10,8 @@ const MAX_WEIGHT = 900;
 
 /**
  * The name, as wide as the footer. Letters rise in on scroll; with a mouse, the
- * letters under the pointer grow bold while the others thin out.
+ * letters under the pointer grow bold while the others thin out. On touch screens a slow wave does
+ * the same on its own while the word is on screen, and a finger takes it over.
  */
 export function FooterWord() {
   const root = useRef<HTMLDivElement>(null);
@@ -52,7 +53,13 @@ export function FooterWord() {
         });
       });
 
-      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
+      mm.add(MOTION_OK, () => {
+        const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        let onScreen = false;
+        const view = new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+        });
+        view.observe(box);
         const weights = letters.map(() => REST_WEIGHT);
         let pointer = 0.5;
         let pull = 0;
@@ -66,9 +73,11 @@ export function FooterWord() {
         const onLeave = () => {
           inside = false;
         };
-        const tick = () => {
-          pull += ((inside ? 1 : 0) - pull) * 0.09;
-          if (pull < 0.002 && !inside) return;
+        const tick = (time: number) => {
+          if (!onScreen) return;
+          if (touch && !inside) pointer = 0.5 - 0.55 * Math.cos(time * 1.1);
+          pull += ((inside || touch ? 1 : 0) - pull) * 0.09;
+          if (pull < 0.002 && !inside && !touch) return;
           // A bell curve around the pointer; subtracting the mean keeps the word about the same width.
           const bell = centers.map((center) => Math.exp(-((center - pointer) ** 2) / (2 * 0.16 ** 2)));
           const mean = bell.reduce((sum, value) => sum + value, 0) / (bell.length || 1);
@@ -85,10 +94,13 @@ export function FooterWord() {
 
         box.addEventListener("pointermove", onMove);
         box.addEventListener("pointerleave", onLeave);
+        box.addEventListener("pointercancel", onLeave);
         gsap.ticker.add(tick);
         return () => {
           box.removeEventListener("pointermove", onMove);
           box.removeEventListener("pointerleave", onLeave);
+          box.removeEventListener("pointercancel", onLeave);
+          view.disconnect();
           gsap.ticker.remove(tick);
         };
       });

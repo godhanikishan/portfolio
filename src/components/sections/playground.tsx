@@ -63,25 +63,27 @@ export function Playground() {
       {/* minmax(0, 1fr): a demo that is wider than a very narrow phone scrolls inside its card, not the page. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-12">
         {demos.map(({ id, title, note, span, Demo }, index) => (
-          <article
-            key={title}
-            id={id}
-            aria-label={title}
-            className={`rv flex scroll-mt-24 flex-col rounded-[1.75rem] border border-line bg-bg p-5 sm:p-7 ${span}`}
-            style={{ "--d": index % 2 } as React.CSSProperties}
-          >
-            {/* The note sits beside the title when there is room, and under it on phones and in narrow cards. */}
-            <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:max-xl:flex-col lg:max-xl:gap-3">
-              <div>
-                <p className={`${label} text-muted`}>{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
-              </div>
-              <p className="max-w-[16rem] text-sm text-muted sm:text-right lg:max-xl:text-left">{note}</p>
-            </header>
-            <div className="flex-1">
-              <Demo />
+          <div key={title} id={id} className={`scroll-mt-24 ${span}`}>
+            <div className="scene-tilt h-full">
+              <article
+                aria-label={title}
+                className="rv flex h-full flex-col rounded-[1.75rem] border border-line bg-bg p-5 sm:p-7"
+                style={{ "--d": index % 2 } as React.CSSProperties}
+              >
+                {/* The note sits beside the title when there is room, and under it on phones and in narrow cards. */}
+                <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:max-xl:flex-col lg:max-xl:gap-3">
+                  <div>
+                    <p className={`${label} text-muted`}>{String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
+                  </div>
+                  <p className="max-w-[16rem] text-sm text-muted sm:text-right lg:max-xl:text-left">{note}</p>
+                </header>
+                <div className="flex-1">
+                  <Demo />
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>
