@@ -116,7 +116,7 @@ export function Experience() {
                   }}
                   onFocus={() => setActive(index)}
                   className={clsx(
-                    "relative grid w-full grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 rounded-2xl px-3 py-6 text-left transition-colors duration-500 ease-out motion-reduce:transition-none sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-9 sm:px-7",
+                    "relative grid w-full grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 rounded-2xl px-3 py-6 text-left transition-colors duration-500 ease-out motion-reduce:transition-none sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-7 sm:px-7",
                     // Until the sliding panel has been placed, the active row carries the dark background itself.
                     isActive && "text-bg group-data-[ready=false]/list:bg-ink",
                   )}
@@ -124,7 +124,7 @@ export function Experience() {
                   <span className={`${label} opacity-60`}>{String(index + 1).padStart(2, "0")}</span>
                   <span
                     className={clsx(
-                      "text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.045em]",
+                      "text-[clamp(1.75rem,4vw,2.9rem)] lg:text-[clamp(1.75rem,3.1vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.045em]",
                       glide,
                       isActive && shifted,
                     )}
@@ -181,7 +181,7 @@ export function Experience() {
 
       {/* Same columns as the job rows, so the degree and its years line up with the jobs above. */}
       <div className="mt-12 px-2 sm:px-3">
-        <div className="rv grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line px-3 pt-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-9 sm:px-7">
+        <div className="rv grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line px-3 pt-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-7 sm:px-7">
           <h3 className={`${label} col-span-2 text-muted sm:col-span-3`}>Education</h3>
           <p className="col-start-2 text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{education.degree}</p>
           <p className={`${label} col-start-2 text-muted sm:col-start-3 sm:text-right`}>{education.period}</p>
