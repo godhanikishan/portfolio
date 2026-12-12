@@ -28,7 +28,11 @@ export function EmailPreview() {
   return (
     <div className="flex h-full flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="group" aria-label="Email client" className="flex rounded-full bg-card-soft p-1 text-sm font-semibold">
+        <div
+          role="group"
+          aria-label="Email client"
+          className="flex rounded-full bg-card-soft p-1 text-sm font-semibold"
+        >
           {clients.map((option) => (
             <button
               key={option.id}
@@ -57,7 +61,12 @@ export function EmailPreview() {
         </div>
       </div>
 
-      <div className={clsx("flex flex-1 justify-center rounded-2xl p-4 transition-colors", dark ? "bg-[#1b1b1b]" : "bg-[#e9edf0]")}>
+      <div
+        className={clsx(
+          "flex flex-1 justify-center rounded-2xl p-4 transition-colors",
+          dark ? "bg-[#1b1b1b]" : "bg-[#e9edf0]",
+        )}
+      >
         <div
           className={clsx(
             "w-full p-6 transition-all duration-300",

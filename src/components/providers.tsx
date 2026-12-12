@@ -8,7 +8,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Cursor } from "@/components/cursor";
 import { IntroLoader } from "@/components/intro-loader";
 import { RevealObserver } from "@/components/reveal-observer";
-import { gsap, MOTION_OK, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/media";
 
 /** Smooth scrolling, driven by the GSAP ticker so scroll animations stay in sync. */
 function SmoothScroll() {

@@ -16,7 +16,10 @@ function setup() {
     </main>,
   );
   const boxes = () => screen.getAllByRole("textbox") as HTMLInputElement[];
-  const code = () => boxes().map((box) => box.value || "_").join("");
+  const code = () =>
+    boxes()
+      .map((box) => box.value || "_")
+      .join("");
   return { user, boxes, code };
 }
 

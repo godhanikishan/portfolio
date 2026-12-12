@@ -30,9 +30,12 @@ export function PlanSwitcher() {
   const [changed, setChanged] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const plan = plans[indexOf(selected)];
   const price = priceFor(plan.monthly, cycle);
@@ -73,7 +76,11 @@ export function PlanSwitcher() {
 
   return (
     <div className="flex h-full flex-col gap-4">
-      <div role="group" aria-label="Billing cycle" className="flex max-w-full self-start rounded-full bg-card-soft p-1 text-sm font-semibold">
+      <div
+        role="group"
+        aria-label="Billing cycle"
+        className="flex max-w-full self-start rounded-full bg-card-soft p-1 text-sm font-semibold"
+      >
         {(["monthly", "yearly"] as const).map((option) => (
           <button
             key={option}
@@ -132,7 +139,10 @@ export function PlanSwitcher() {
       </div>
 
       <div className="mt-auto flex min-h-[4.25rem] flex-wrap items-center justify-between gap-3 rounded-2xl bg-card p-4">
-        <p className={clsx("flex items-center gap-2 text-sm", changed ? "font-medium text-ink" : "text-muted")} aria-live="polite">
+        <p
+          className={clsx("flex items-center gap-2 text-sm", changed ? "font-medium text-ink" : "text-muted")}
+          aria-live="polite"
+        >
           {changed ? <Check className="size-4 shrink-0 text-accent" aria-hidden /> : null}
           {summary}
         </p>

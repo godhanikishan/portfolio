@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Big_Shoulders, Martian_Mono, Mona_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
-import { profile, siteUrl } from "@/content/profile";
+import { education, profile, siteUrl } from "@/content/profile";
 import "./globals.css";
 
 // Decides before first paint whether the intro loader plays: home page, first visit of a session, motion allowed.
@@ -42,6 +42,7 @@ const personJsonLd = JSON.stringify({
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressCountry: "IN" },
   sameAs: [profile.links.linkedin, profile.links.github],
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Accessibility", "Design systems", "Web performance"],
 });
 
@@ -63,7 +64,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <noscript>
-          <style>{".js-reveal{visibility:visible!important}.rv{opacity:1!important;transform:none!important}.rw .wd{transform:none!important}"}</style>
+          <style>
+            {
+              ".js-reveal{visibility:visible!important}.rv{opacity:1!important;transform:none!important}.rw .wd{transform:none!important}"
+            }
+          </style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <Providers>{children}</Providers>

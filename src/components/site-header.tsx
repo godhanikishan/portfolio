@@ -98,7 +98,10 @@ export function SiteHeader({ always = false }: { always?: boolean }) {
           <ul className="flex items-center text-sm font-medium max-sm:[&>li:nth-child(2)]:hidden max-sm:[&>li:nth-child(3)]:hidden">
             {nav.map((item) => (
               <li key={item.id}>
-                <Link href={`/#${item.id}`} className="block rounded-full px-3.5 py-1.5 transition-colors hover:bg-card-soft max-[359px]:px-2.5">
+                <Link
+                  href={`/#${item.id}`}
+                  className="block rounded-full px-3.5 py-1.5 transition-colors hover:bg-card-soft max-[359px]:px-2.5"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -108,10 +111,7 @@ export function SiteHeader({ always = false }: { always?: boolean }) {
         <span className="rounded-full border border-line bg-card/85 backdrop-blur">
           <ThemeToggle />
         </span>
-        <Link
-          href="/#contact"
-          className={pill("chip", "xs", "hidden sm:inline-flex")}
-        >
+        <Link href="/#contact" className={pill("chip", "xs", "hidden sm:inline-flex")}>
           Get in touch
           <ArrowChip size="xs" tone="card" />
         </Link>

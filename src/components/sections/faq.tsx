@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { label } from "@/components/ui/label";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Words, words } from "@/components/words";
 import { faqs } from "@/content/profile";
 
@@ -16,10 +16,7 @@ export function Faq() {
       className="grid gap-10 px-5 pb-24 sm:px-10 sm:pb-40 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >
       <div>
-        <p className={`${label} rv flex items-center gap-3 text-muted`}>
-          <span className="h-px w-7 bg-accent" aria-hidden />
-          Before you write
-        </p>
+        <Eyebrow>Before you write</Eyebrow>
         <h2
           id="faq-title"
           className="rw mt-6 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.045em]"

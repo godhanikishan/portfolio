@@ -8,8 +8,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { label } from "@/components/ui/label";
 import { ArrowChip, pill } from "@/components/ui/pill";
 import { nav } from "@/content/nav";
-import { profile } from "@/content/profile";
-import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
+import { cvRequestHref, profile } from "@/content/profile";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/media";
 import { afterIntro } from "@/lib/intro";
 
 const promises = ["Close to the design, pixel by pixel", "Accessible by default", "Fast on every screen"];
@@ -60,7 +61,10 @@ export function Hero() {
     <section id="top" ref={root} aria-labelledby="hero-title" className="p-2 sm:p-3">
       <div className="hero-panel grid overflow-hidden rounded-[1.75rem] lg:min-h-[min(calc(100svh-1.5rem),max(60rem,62vw))] lg:grid-cols-[minmax(0,1fr)_minmax(21rem,27%)]">
         {/* Left: the name, with the portrait standing in front of it. */}
-        <div data-head-zone className="@container relative flex min-h-[27rem] touch-pan-y flex-col p-6 text-on-accent sm:min-h-[34rem] sm:p-10 lg:min-h-0">
+        <div
+          data-head-zone
+          className="@container relative flex min-h-[27rem] touch-pan-y flex-col p-6 text-on-accent sm:min-h-[34rem] sm:p-10 lg:min-h-0"
+        >
           <div className="flex items-center justify-between gap-4">
             <a href="#top" className="hero-fade js-reveal inline-flex items-center gap-3">
               <span className="relative block size-11 overflow-hidden rounded-full border-2 border-on-accent bg-[var(--panel-to)]">
@@ -97,10 +101,7 @@ export function Hero() {
               {profile.role}
             </p>
             <div className="hero-fade js-reveal mt-5 flex items-center gap-8">
-              <a
-                href="#work"
-                className={pill("paper", "lg", "inline-flex")}
-              >
+              <a href="#work" className={pill("paper", "lg", "inline-flex")}>
                 View my work
                 <ArrowChip size="lg" />
               </a>
@@ -144,10 +145,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <a
-            href="#work"
-            className={pill("chip", "md", "mt-8 inline-flex lg:hidden")}
-          >
+          <a href="#work" className={pill("chip", "md", "mt-8 inline-flex lg:hidden")}>
             View my work
             <ArrowChip size="md" tone="card" nudge={false} />
           </a>
@@ -157,10 +155,7 @@ export function Hero() {
             <div className="mt-4 rounded-2xl bg-card-soft p-5 short:mt-3 short:p-4">
               <p className="text-xl font-semibold tracking-tight">{profile.name}</p>
               <p className="mt-1 text-sm text-muted">{profile.role} · 5 years on the web, React since 2023</p>
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent("Your CV, please")}`}
-                className={pill("ink", "md", "mt-5 flex short:mt-4")}
-              >
+              <a href={cvRequestHref} className={pill("ink", "md", "mt-5 flex short:mt-4")}>
                 Request my CV
                 <ArrowChip size="md" />
               </a>
@@ -170,10 +165,20 @@ export function Hero() {
               {profile.based} <LocalTime />
             </p>
             <p className="mt-1 flex gap-5 text-sm font-medium shorter:hidden">
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="py-2.5 underline underline-offset-4 lg:py-1">
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2.5 underline underline-offset-4 lg:py-1"
+              >
                 LinkedIn
               </a>
-              <a href={profile.links.github} target="_blank" rel="noreferrer" className="py-2.5 underline underline-offset-4 lg:py-1">
+              <a
+                href={profile.links.github}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2.5 underline underline-offset-4 lg:py-1"
+              >
                 GitHub
               </a>
             </p>

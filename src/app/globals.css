@@ -45,7 +45,6 @@
   --accent: #6fd0e0;
 }
 
-
 @theme inline {
   --color-bg: var(--bg);
   --color-card: var(--card);
@@ -186,6 +185,13 @@ html:not(.hydrated) .intro-overlay {
       opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: calc(var(--d, 0) * 90ms);
+  }
+
+  /* Phones scroll fast and show one thing at a time: a bigger move is needed to be seen at all. */
+  @media (max-width: 63.99rem) {
+    .rv {
+      transform: translateY(56px) scale(0.96);
+    }
   }
 
   .rv.in {

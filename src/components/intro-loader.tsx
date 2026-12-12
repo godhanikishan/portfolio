@@ -5,10 +5,11 @@ import { label as mono } from "@/components/ui/label";
 import { profile } from "@/content/profile";
 import { INTRO_DONE_EVENT } from "@/lib/intro";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { twoDigits } from "@/lib/format";
 
 /** The three beats of the statement further down the page: dream, obsess, build. */
 const BEATS = ["Dream", "Obsess", "Build"];
-const total = String(BEATS.length).padStart(2, "0");
+const total = twoDigits(BEATS.length);
 
 /** First-visit curtain: three words roll through a mask while a counter runs to 100, then it lifts. */
 export function IntroLoader() {
@@ -50,7 +51,7 @@ export function IntroLoader() {
           gsap.to(words[beat], { yPercent: -110, ...swap });
           gsap.fromTo(words[next], { yPercent: 110 }, { yPercent: 0, ...swap });
         }
-        if (index) index.textContent = String(next + 1).padStart(2, "0");
+        if (index) index.textContent = twoDigits(next + 1);
         beat = next;
       };
 
@@ -159,7 +160,9 @@ export function IntroLoader() {
       <div className="intro-fade relative">
         <div className="flex items-end justify-between">
           <p className={mono + " pb-2 text-white/70"}>{profile.location}</p>
-          <p className="intro-count font-display text-[min(22vw,9rem)] font-extrabold leading-[0.8] tabular-nums">000</p>
+          <p className="intro-count font-display text-[min(22vw,9rem)] font-extrabold leading-[0.8] tabular-nums">
+            000
+          </p>
         </div>
         <div className="mt-5 h-px w-full bg-white/20">
           <div className="intro-bar h-px origin-left scale-x-0 bg-aqua-bright" />

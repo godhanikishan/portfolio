@@ -2,8 +2,10 @@ import dynamic from "next/dynamic";
 import { EmailPreview } from "@/components/playground/email-preview";
 import { OtpDemo } from "@/components/playground/otp-demo";
 import { PlanSwitcher } from "@/components/playground/plan-switcher";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { label } from "@/components/ui/label";
 import { Words, words } from "@/components/words";
+import { twoDigits } from "@/lib/format";
 
 // The drag demo is the only part of the site that needs the Motion library, so it gets its own chunk.
 const ReorderDemo = dynamic(() => import("@/components/playground/reorder-demo").then((module) => module.ReorderDemo));
@@ -44,10 +46,7 @@ export function Playground() {
     <section id="playground" aria-labelledby="playground-title" className="px-2 pb-24 sm:px-3 sm:pb-40">
       <div className="flex flex-wrap items-end justify-between gap-6 px-3 pb-10 sm:px-7">
         <div>
-          <p className={`${label} rv flex items-center gap-3 text-muted`}>
-            <span className="h-px w-7 bg-accent" aria-hidden />
-            Playground
-          </p>
+          <Eyebrow>Playground</Eyebrow>
           <h2
             id="playground-title"
             className="rw mt-6 max-w-[18ch] text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.045em]"
@@ -63,25 +62,27 @@ export function Playground() {
       {/* minmax(0, 1fr): a demo that is wider than a very narrow phone scrolls inside its card, not the page. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-12">
         {demos.map(({ id, title, note, span, Demo }, index) => (
-          <article
-            key={title}
-            id={id}
-            aria-label={title}
-            className={`rv flex scroll-mt-24 flex-col rounded-[1.75rem] border border-line bg-bg p-5 sm:p-7 ${span}`}
-            style={{ "--d": index % 2 } as React.CSSProperties}
-          >
-            {/* The note sits beside the title when there is room, and under it on phones and in narrow cards. */}
-            <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:max-xl:flex-col lg:max-xl:gap-3">
-              <div>
-                <p className={`${label} text-muted`}>{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
-              </div>
-              <p className="max-w-[16rem] text-sm text-muted sm:text-right lg:max-xl:text-left">{note}</p>
-            </header>
-            <div className="flex-1">
-              <Demo />
+          <div key={title} id={id} className={`scroll-mt-24 ${span}`}>
+            <div className="scene-tilt h-full">
+              <article
+                aria-label={title}
+                className="rv flex h-full flex-col rounded-[1.75rem] border border-line bg-bg p-5 sm:p-7"
+                style={{ "--d": index % 2 } as React.CSSProperties}
+              >
+                {/* The note sits beside the title when there is room, and under it on phones and in narrow cards. */}
+                <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6 lg:max-xl:flex-col lg:max-xl:gap-3">
+                  <div>
+                    <p className={`${label} text-muted`}>{twoDigits(index + 1)}</p>
+                    <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{title}</h3>
+                  </div>
+                  <p className="max-w-[16rem] text-sm text-muted sm:text-right lg:max-xl:text-left">{note}</p>
+                </header>
+                <div className="flex-1">
+                  <Demo />
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>

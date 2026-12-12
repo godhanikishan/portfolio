@@ -1,6 +1,7 @@
 "use client";
 
-import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/media";
 
 /**
  * Renders nothing. With motion allowed, the statement lights up word by word as it scrolls through

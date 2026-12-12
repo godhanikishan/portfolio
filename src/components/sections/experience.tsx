@@ -2,40 +2,17 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
+import { SkillsMarquee } from "@/components/skills-marquee";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { label } from "@/components/ui/label";
+import { TechTags } from "@/components/ui/tech-tags";
 import { Words, words } from "@/components/words";
-import { experience, skills } from "@/content/profile";
+import { education, experience } from "@/content/profile";
+import { twoDigits } from "@/lib/format";
 
 // The name and the line under it glide right together on the active row.
 const glide = "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 const shifted = "translate-x-3 sm:translate-x-5";
-
-const marqueeRows = [
-  [...skills.core, ...skills.state],
-  [...skills.craft, ...skills.tools],
-];
-
-function Marquee({ items, reverse }: { items: string[]; reverse?: boolean }) {
-  // The list is rendered twice so the loop has no seam; the copy is hidden from screen readers.
-  return (
-    <div className="marquee overflow-hidden">
-      <div className={clsx("marquee-track", reverse && "reverse")}>
-        {[false, true].map((copy) => (
-          <ul key={String(copy)} aria-hidden={copy} className="flex shrink-0 gap-3 pr-3">
-            {items.map((item) => (
-              <li
-                key={item}
-                className="whitespace-nowrap rounded-full border border-line bg-card px-5 py-2.5 text-lg font-medium sm:text-xl"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function Highlights({ items, dash }: { items: string[]; dash: string }) {
   return (
@@ -79,10 +56,7 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="pb-24 sm:pb-40">
       <div className="px-5 sm:px-10">
-        <p className={`${label} rv flex items-center gap-3 text-muted`}>
-          <span className="h-px w-7 bg-accent" aria-hidden />
-          Experience
-        </p>
+        <Eyebrow>Experience</Eyebrow>
         <h2
           id="experience-title"
           className="rw mt-6 max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.045em]"
@@ -109,22 +83,23 @@ export function Experience() {
                   type="button"
                   id={`job-${index}`}
                   aria-expanded={isActive}
-                  aria-controls={`job-details-${index} job-panel-${index}`}
+                  // The details under a row only exist while it is open.
+                  aria-controls={isActive ? `job-details-${index} job-panel-${index}` : `job-panel-${index}`}
                   onClick={() => setActive(index)}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setActive(index);
                   }}
                   onFocus={() => setActive(index)}
                   className={clsx(
-                    "relative grid w-full grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 rounded-2xl px-3 py-6 text-left transition-colors duration-500 ease-out motion-reduce:transition-none sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-9 sm:px-7",
+                    "relative grid w-full grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 rounded-2xl px-3 py-6 text-left transition-colors duration-500 ease-out motion-reduce:transition-none sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-7 sm:px-7",
                     // Until the sliding panel has been placed, the active row carries the dark background itself.
                     isActive && "text-bg group-data-[ready=false]/list:bg-ink",
                   )}
                 >
-                  <span className={`${label} opacity-60`}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={`${label} opacity-60`}>{twoDigits(index + 1)}</span>
                   <span
                     className={clsx(
-                      "text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.045em]",
+                      "text-[clamp(1.75rem,4vw,2.9rem)] lg:text-[clamp(1.75rem,3.1vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.045em]",
                       glide,
                       isActive && shifted,
                     )}
@@ -138,7 +113,11 @@ export function Experience() {
                 </button>
                 {/* Small screens: the details open right under the chosen row. */}
                 {isActive ? (
-                  <ul id={`job-details-${index}`} aria-labelledby={`job-${index}`} className="space-y-2 px-3 pb-6 pt-4 text-muted lg:hidden">
+                  <ul
+                    id={`job-details-${index}`}
+                    aria-labelledby={`job-${index}`}
+                    className="space-y-2 px-3 pb-6 pt-4 text-muted lg:hidden"
+                  >
                     <Highlights items={item.highlights} dash="mt-2.5" />
                   </ul>
                 ) : null}
@@ -167,22 +146,23 @@ export function Experience() {
               <ul className="mt-6 space-y-3">
                 <Highlights items={job.highlights} dash="mt-3" />
               </ul>
-              <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tech used">
-                {job.stack.map((tech) => (
-                  <li key={tech} className="rounded-full border border-line px-3 py-1 text-xs font-medium">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <TechTags items={job.stack} className="mt-8" />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="rv mt-16 space-y-3" aria-label="Skills">
-        <Marquee items={marqueeRows[0]} />
-        <Marquee items={marqueeRows[1]} reverse />
+      {/* Same columns as the job rows, so the degree and its years line up with the jobs above. */}
+      <div className="mt-12 px-2 sm:px-3">
+        <div className="rv grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line px-3 pt-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-7 sm:px-7">
+          <h3 className={`${label} col-span-2 text-muted sm:col-span-3`}>Education</h3>
+          <p className="col-start-2 text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{education.degree}</p>
+          <p className={`${label} col-start-2 text-muted sm:col-start-3 sm:text-right`}>{education.period}</p>
+          <p className="col-start-2 text-muted">{education.school}</p>
+        </div>
       </div>
+
+      <SkillsMarquee />
     </section>
   );
 }
