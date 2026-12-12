@@ -136,7 +136,7 @@ export const experience: Job[] = [
 ];
 
 export const education = {
-  degree: "Bachelor of Engineering (B.E.), Computer Science",
+  degree: "Bachelor of Engineering (B.E.), Computer Engineering",
   school: "Dr. Subhash Technical Campus",
   period: "2017 – 2021",
 } as const;
