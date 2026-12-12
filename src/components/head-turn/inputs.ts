@@ -58,9 +58,10 @@ export function followMouse(turn: Turn, frames: Frames, saveData: boolean): Inpu
 }
 
 /**
- * Touch: every third frame, a one-off look to the side as a hint, then a sideways drag on `zone`
- * turns the head, and so does scrolling the hero away. A drag that starts vertically is left to the page, so scrolling still works.
- * The frames wait a moment so they do not compete with the first screen on a slow connection.
+ * Touch: a sideways drag on `zone` turns the head, and so does scrolling the hero away. Until either
+ * happens, the head looks to the side once as a hint. A drag that starts vertically is left to the page,
+ * so scrolling still works. Only every third frame is fetched, after a short wait so they do not compete
+ * with the first screen on a slow connection.
  */
 export function followTouch(turn: Turn, frames: Frames, saveData: boolean, zone: HTMLElement): Input {
   let started = false;
@@ -112,13 +113,14 @@ export function followTouch(turn: Turn, frames: Frames, saveData: boolean, zone:
     const progress = Math.min(1, Math.max(0, window.scrollY / (zone.clientHeight * 0.85)));
     if (progress > 0.02) {
       used = true;
-      loadSome();
+      // Scrolling past is not asking for the portrait: with data-saver on, only a drag fetches the frames.
+      if (!saveData) loadSome();
     }
     if (used) turn.turnTo(REST * (1 - progress));
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // The hint: look left once, then come back, unless the visitor has already dragged.
+  // The hint: look left once, then come back, unless the visitor has already dragged or scrolled.
   let hintBack = 0;
   const hint = window.setTimeout(() => {
     if (used || saveData) return;

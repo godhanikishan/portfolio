@@ -109,7 +109,8 @@ export function Experience() {
                   type="button"
                   id={`job-${index}`}
                   aria-expanded={isActive}
-                  aria-controls={`job-details-${index} job-panel-${index}`}
+                  // The details under a row only exist while it is open.
+                  aria-controls={isActive ? `job-details-${index} job-panel-${index}` : `job-panel-${index}`}
                   onClick={() => setActive(index)}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setActive(index);
@@ -193,7 +194,7 @@ export function Experience() {
         </div>
       </div>
 
-      <div className="rv mt-16 space-y-3" aria-label="Skills">
+      <div role="group" aria-label="Skills" className="rv mt-16 space-y-3">
         <Marquee items={marqueeRows[0]} />
         <Marquee items={marqueeRows[1]} reverse />
       </div>
