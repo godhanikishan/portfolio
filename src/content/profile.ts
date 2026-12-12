@@ -57,6 +57,9 @@ export const profile = {
   },
 } as const;
 
+/** Opens an email that asks for the CV: it is sent on request, not published. */
+export const cvRequestHref = `mailto:${profile.email}?subject=${encodeURIComponent("Your CV, please")}`;
+
 /** The big statement. Accent tokens take the brand colour. */
 export const statement: { text: string; accent?: boolean }[] = [
   { text: "Designers" },
@@ -83,9 +86,11 @@ export const skills = {
   tools: ["Git", "GitHub", "Jest", "Testing Library", "Figma", "SendGrid", "Webflow"],
 };
 
+export const employer = { name: "Key AI", about: "a SaaS platform for communities and events" } as const;
+
 export const experience: Job[] = [
   {
-    company: "Key AI",
+    company: employer.name,
     role: "Frontend Developer",
     period: "Jun 2025 – Present",
     location: "Ahmedabad",

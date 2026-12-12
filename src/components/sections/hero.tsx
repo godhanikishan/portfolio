@@ -8,8 +8,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { label } from "@/components/ui/label";
 import { ArrowChip, pill } from "@/components/ui/pill";
 import { nav } from "@/content/nav";
-import { profile } from "@/content/profile";
-import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
+import { cvRequestHref, profile } from "@/content/profile";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/media";
 import { afterIntro } from "@/lib/intro";
 
 const promises = ["Close to the design, pixel by pixel", "Accessible by default", "Fast on every screen"];
@@ -154,10 +155,7 @@ export function Hero() {
             <div className="mt-4 rounded-2xl bg-card-soft p-5 short:mt-3 short:p-4">
               <p className="text-xl font-semibold tracking-tight">{profile.name}</p>
               <p className="mt-1 text-sm text-muted">{profile.role} · 5 years on the web, React since 2023</p>
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent("Your CV, please")}`}
-                className={pill("ink", "md", "mt-5 flex short:mt-4")}
-              >
+              <a href={cvRequestHref} className={pill("ink", "md", "mt-5 flex short:mt-4")}>
                 Request my CV
                 <ArrowChip size="md" />
               </a>

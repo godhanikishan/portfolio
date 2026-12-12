@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap, MOTION_OK } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
+import { FINE_POINTER, MOTION_OK } from "@/lib/media";
 
 /**
  * A small dot that trails the mouse. It grows over links and buttons, and turns
@@ -15,7 +16,7 @@ export function Cursor() {
     const el = ref.current;
     const label = el?.querySelector("span");
     if (!el || !label) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia(FINE_POINTER).matches) return;
     if (!window.matchMedia(MOTION_OK).matches) return;
 
     let targetX = window.innerWidth / 2;

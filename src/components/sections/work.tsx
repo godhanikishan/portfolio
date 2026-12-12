@@ -2,11 +2,13 @@ import Link from "next/link";
 import { WorkStack } from "@/components/sections/work-stack";
 import { label } from "@/components/ui/label";
 import { ArrowChip, pill } from "@/components/ui/pill";
+import { TechTags } from "@/components/ui/tech-tags";
 import { Words, words } from "@/components/words";
 import { WorkVisual } from "@/components/work-visual";
-import { caseStudies } from "@/content/profile";
+import { caseStudies, employer } from "@/content/profile";
+import { twoDigits } from "@/lib/format";
 
-const total = String(caseStudies.length).padStart(2, "0");
+const total = twoDigits(caseStudies.length);
 
 export function Work() {
   return (
@@ -21,7 +23,7 @@ export function Work() {
           <sup className={`${label} ml-2 align-super text-muted`}>({total})</sup>
         </h2>
         <p className="rv max-w-xs text-muted xl:text-right">
-          Three things I built at Key AI. The pictures are mock-ups with made-up data.
+          Three things I built at {employer.name}. The pictures are mock-ups with made-up data.
         </p>
       </div>
 
@@ -38,7 +40,7 @@ export function Work() {
               <div className="flex flex-col p-6 sm:p-10">
                 <p className={`${label} flex items-center justify-between text-muted`}>
                   <span>
-                    {String(index + 1).padStart(2, "0")} / {total}
+                    {twoDigits(index + 1)} / {total}
                   </span>
                   <span>{study.kind}</span>
                 </p>
@@ -47,13 +49,7 @@ export function Work() {
                 </h3>
                 <p className={`${label} mt-3 text-muted max-sm:hidden`}>{study.tagline}</p>
                 <p className="mt-6 max-w-md text-muted">{study.summary}</p>
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech used">
-                  {study.stack.map((tech) => (
-                    <li key={tech} className="rounded-full border border-line px-3 py-1 text-xs font-medium">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <TechTags items={study.stack} className="mt-6" />
                 <p className={pill("ink", "sm", "mt-8 inline-flex self-start")}>
                   Read the case study
                   <ArrowChip size="sm" nudge={false} />

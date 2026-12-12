@@ -11,7 +11,8 @@ import { label } from "@/components/ui/label";
 import { ArrowChip } from "@/components/ui/pill";
 import { Words, words } from "@/components/words";
 import { WorkVisual } from "@/components/work-visual";
-import { type CaseStudySlug, caseStudies, profile } from "@/content/profile";
+import { type CaseStudySlug, caseStudies, employer, profile } from "@/content/profile";
+import { twoDigits } from "@/lib/format";
 
 // The live demo that goes with each case study.
 const demos: Record<CaseStudySlug, () => React.ReactNode> = {
@@ -55,11 +56,11 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
   const study = caseStudies[index];
   if (!study) notFound();
   const next = caseStudies[(index + 1) % caseStudies.length];
-  const total = String(caseStudies.length).padStart(2, "0");
+  const total = twoDigits(caseStudies.length);
 
   const facts = [
     { term: "Role", detail: study.role },
-    { term: "Where", detail: "Key AI, a SaaS platform for communities and events" },
+    { term: "Where", detail: `${employer.name}, ${employer.about}` },
     { term: "When", detail: study.period },
     { term: "Stack", detail: study.stack.join(", ") },
   ];
@@ -80,7 +81,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
               All work
             </Link>
             <p className={`${label} rv mt-10 text-muted`}>
-              {String(index + 1).padStart(2, "0")} / {total} · {study.kind}
+              {twoDigits(index + 1)} / {total} · {study.kind}
             </p>
             <h1 className="rw mt-4 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
               <Words tokens={words(study.title)} />
@@ -131,7 +132,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
                 <ol className="mt-4">
                   {study.built.map((item, itemIndex) => (
                     <li key={item} className="rv flex gap-5 border-t border-line py-5 text-lg">
-                      <span className={`${label} pt-1.5 text-muted`}>{String(itemIndex + 1).padStart(2, "0")}</span>
+                      <span className={`${label} pt-1.5 text-muted`}>{twoDigits(itemIndex + 1)}</span>
                       {item}
                     </li>
                   ))}
