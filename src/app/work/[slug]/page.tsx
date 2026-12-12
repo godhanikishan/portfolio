@@ -11,7 +11,8 @@ import { label } from "@/components/ui/label";
 import { ArrowChip } from "@/components/ui/pill";
 import { Words, words } from "@/components/words";
 import { WorkVisual } from "@/components/work-visual";
-import { type CaseStudySlug, caseStudies, profile } from "@/content/profile";
+import { type CaseStudySlug, caseStudies, employer, profile } from "@/content/profile";
+import { twoDigits } from "@/lib/format";
 
 // The live demo that goes with each case study.
 const demos: Record<CaseStudySlug, () => React.ReactNode> = {
@@ -55,11 +56,11 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
   const study = caseStudies[index];
   if (!study) notFound();
   const next = caseStudies[(index + 1) % caseStudies.length];
-  const total = String(caseStudies.length).padStart(2, "0");
+  const total = twoDigits(caseStudies.length);
 
   const facts = [
     { term: "Role", detail: study.role },
-    { term: "Where", detail: "Key AI, a SaaS platform for communities and events" },
+    { term: "Where", detail: `${employer.name}, ${employer.about}` },
     { term: "When", detail: study.period },
     { term: "Stack", detail: study.stack.join(", ") },
   ];
@@ -72,12 +73,15 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
       <main id="top" className="pt-24">
         <article id="main">
           <header className="px-5 sm:px-10">
-            <Link href="/#work" className={`${label} rv inline-flex items-center gap-2 py-2.5 text-muted hover:text-ink`}>
+            <Link
+              href="/#work"
+              className={`${label} rv inline-flex items-center gap-2 py-2.5 text-muted hover:text-ink`}
+            >
               <ArrowLeft className="size-4" aria-hidden />
               All work
             </Link>
             <p className={`${label} rv mt-10 text-muted`}>
-              {String(index + 1).padStart(2, "0")} / {total} · {study.kind}
+              {twoDigits(index + 1)} / {total} · {study.kind}
             </p>
             <h1 className="rw mt-4 max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
               <Words tokens={words(study.title)} />
@@ -88,7 +92,9 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           <div className="rv mt-12 px-2 sm:px-3">
             <WorkVisual slug={study.slug} className="min-h-[22rem] rounded-[1.75rem] sm:min-h-[32rem]" />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-3 sm:px-7">
-              <p className={`${label} text-muted`}>Mock-up with made-up data. The real screens belong to the company.</p>
+              <p className={`${label} text-muted`}>
+                Mock-up with made-up data. The real screens belong to the company.
+              </p>
               <Link
                 href="#try-it"
                 className="inline-flex items-center gap-2 py-2 font-semibold underline decoration-accent decoration-2 underline-offset-4"
@@ -126,7 +132,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
                 <ol className="mt-4">
                   {study.built.map((item, itemIndex) => (
                     <li key={item} className="rv flex gap-5 border-t border-line py-5 text-lg">
-                      <span className={`${label} pt-1.5 text-muted`}>{String(itemIndex + 1).padStart(2, "0")}</span>
+                      <span className={`${label} pt-1.5 text-muted`}>{twoDigits(itemIndex + 1)}</span>
                       {item}
                     </li>
                   ))}

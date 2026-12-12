@@ -2,10 +2,11 @@ import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { FooterWord } from "@/components/footer-word";
 import { LocalTime } from "@/components/local-time";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { label } from "@/components/ui/label";
 import { ArrowChip, pill } from "@/components/ui/pill";
 import { Words, words } from "@/components/words";
-import { profile } from "@/content/profile";
+import { cvRequestHref, profile } from "@/content/profile";
 
 const closing = [...words("Hiring a frontend developer? It starts with"), ...words("one short email.", true)];
 
@@ -33,10 +34,7 @@ export function SiteFooter() {
       {/* Closing call to action */}
       <section id="contact" aria-labelledby="contact-title" className="p-2 sm:p-3">
         <div className="hero-panel rounded-[1.75rem] px-6 py-16 text-on-accent sm:px-10 sm:py-24">
-          <p className={`${label} rv flex items-center gap-3 opacity-80`}>
-            <span className="h-px w-7 bg-on-accent" aria-hidden />
-            Get in touch
-          </p>
+          <Eyebrow onPanel>Get in touch</Eyebrow>
           <h2
             id="contact-title"
             className="rw mt-8 max-w-[16ch] text-[clamp(2.5rem,7vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] [&_.text-accent]:text-aqua"
@@ -44,16 +42,12 @@ export function SiteFooter() {
             <Words tokens={closing} />
           </h2>
           <div className="rv mt-12 flex flex-wrap items-center gap-6">
-            <a
-              href={`mailto:${profile.email}`}
-              data-cursor="Say hello"
-              className={pill("paper", "lg", "inline-flex")}
-            >
+            <a href={`mailto:${profile.email}`} data-cursor="Say hello" className={pill("paper", "lg", "inline-flex")}>
               Email me
               <ArrowChip size="lg" />
             </a>
             <a
-              href={`mailto:${profile.email}?subject=${encodeURIComponent("Your CV, please")}`}
+              href={cvRequestHref}
               className="border-b-2 border-on-accent py-1 text-lg font-semibold transition-opacity hover:opacity-80"
             >
               Request my CV

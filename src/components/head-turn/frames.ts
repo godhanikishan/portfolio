@@ -1,3 +1,5 @@
+import { twoDigits } from "@/lib/format";
+
 /** Frames of the head turning from left (00) to right, in public/turn. */
 export const FRAME_COUNT = 60;
 export const FRAME_WIDTH = 1600;
@@ -7,7 +9,7 @@ export const REST = 0.62;
 export const REST_FRAME = Math.round(REST * (FRAME_COUNT - 1));
 
 /** Full-size frames, and a half-size set for small or touch screens (public/turn-sm). */
-export const frameSrc = (index: number, small = false) => `/${small ? "turn-sm" : "turn"}/${String(index).padStart(2, "0")}.webp`;
+export const frameSrc = (index: number, small = false) => `/${small ? "turn-sm" : "turn"}/${twoDigits(index)}.webp`;
 
 export type FramePick = {
   /** The loaded frame at or before the position (or the first loaded one after it). */
@@ -23,7 +25,11 @@ export type FramePick = {
  * are skipped, and the gap is bridged by fading between the nearest loaded ones on each side.
  * Returns null while nothing has loaded.
  */
-export function pickFrames(position: number, isLoaded: (index: number) => boolean, count = FRAME_COUNT): FramePick | null {
+export function pickFrames(
+  position: number,
+  isLoaded: (index: number) => boolean,
+  count = FRAME_COUNT,
+): FramePick | null {
   const p = Math.max(0, Math.min(count - 1, position));
   let before = -1;
   let after = -1;

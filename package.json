@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start -p 3005",
     "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -35,6 +37,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^29.1.1",
+    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2",

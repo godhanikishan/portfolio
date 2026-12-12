@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { pickFrames } from "../frames";
 
-const loaded = (...indexes: number[]) => (index: number) => indexes.includes(index);
+const loaded =
+  (...indexes: number[]) =>
+  (index: number) =>
+    indexes.includes(index);
 
 describe("pickFrames", () => {
   it("returns nothing while no frame has loaded", () => {

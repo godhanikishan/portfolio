@@ -57,6 +57,9 @@ export const profile = {
   },
 } as const;
 
+/** Opens an email that asks for the CV: it is sent on request, not published. */
+export const cvRequestHref = `mailto:${profile.email}?subject=${encodeURIComponent("Your CV, please")}`;
+
 /** The big statement. Accent tokens take the brand colour. */
 export const statement: { text: string; accent?: boolean }[] = [
   { text: "Designers" },
@@ -83,9 +86,11 @@ export const skills = {
   tools: ["Git", "GitHub", "Jest", "Testing Library", "Figma", "SendGrid", "Webflow"],
 };
 
+export const employer = { name: "Key AI", about: "a SaaS platform for communities and events" } as const;
+
 export const experience: Job[] = [
   {
-    company: "Key AI",
+    company: employer.name,
     role: "Frontend Developer",
     period: "Jun 2025 – Present",
     location: "Ahmedabad",
@@ -159,15 +164,18 @@ export const caseStudies: CaseStudy[] = [
     hardParts: [
       {
         problem: "A plan change is not instant, and the screen must not pretend it is.",
-        answer: "Every action has an explicit pending state. Nothing updates optimistically: the plan on screen changes only after the server confirms it.",
+        answer:
+          "Every action has an explicit pending state. Nothing updates optimistically: the plan on screen changes only after the server confirms it.",
       },
       {
         problem: "Upgrade, downgrade and cancel look alike but have different consequences.",
         answer: "Each button says exactly what will happen, and the summary repeats it before the user confirms.",
       },
       {
-        problem: "Ownership transfer hands everything to another admin at once: rights, plans and billing, rules and role-based access.",
-        answer: "The hard part was proving nothing was left behind. After each transfer I checked every piece against the API, and kept testing until all of it moved together.",
+        problem:
+          "Ownership transfer hands everything to another admin at once: rights, plans and billing, rules and role-based access.",
+        answer:
+          "The hard part was proving nothing was left behind. After each transfer I checked every piece against the API, and kept testing until all of it moved together.",
       },
     ],
     result: "Paid plans are built end to end in the web app and are about to go live.",
@@ -195,11 +203,14 @@ export const caseStudies: CaseStudy[] = [
     hardParts: [
       {
         problem: "A code can be wrong, expired or already used, and each needs a different message.",
-        answer: "The input keeps what the user typed, explains what went wrong and offers the next step: retry or resend.",
+        answer:
+          "The input keeps what the user typed, explains what went wrong and offers the next step: retry or resend.",
       },
       {
-        problem: "Signing out one device, or every other device, cannot be undone, and those devices still have the app open.",
-        answer: "The action names exactly what will be signed out and asks once, plainly. The server then sends a realtime message to each of those devices, and the app there signs out the moment it arrives, not on its next click.",
+        problem:
+          "Signing out one device, or every other device, cannot be undone, and those devices still have the app open.",
+        answer:
+          "The action names exactly what will be signed out and asks once, plainly. The server then sends a realtime message to each of those devices, and the app there signs out the moment it arrives, not on its next click.",
       },
     ],
     result: "Users can secure their account on their own, without contacting support.",
@@ -227,19 +238,24 @@ export const caseStudies: CaseStudy[] = [
     hardParts: [
       {
         problem: "Gmail and Outlook ignore or rewrite CSS that browsers accept.",
-        answer: "The layout uses only what both support, and each known trap has one tested workaround used everywhere.",
+        answer:
+          "The layout uses only what both support, and each known trap has one tested workaround used everywhere.",
       },
       {
         problem: "A hundred templates drift again the moment each one is edited by hand.",
         answer: "The shared blocks are identical in every template, so a fix is written once and applied everywhere.",
       },
       {
-        problem: "The footer's social icons lined up on iPhone and broke on Android, or the other way round, and then broke again on the newest iPhone.",
-        answer: "I rebuilt the row as a proper table, using only plain CSS that every mail app supports. That footer is now the shared one in every template.",
+        problem:
+          "The footer's social icons lined up on iPhone and broke on Android, or the other way round, and then broke again on the newest iPhone.",
+        answer:
+          "I rebuilt the row as a proper table, using only plain CSS that every mail app supports. That footer is now the shared one in every template.",
       },
       {
-        problem: "An email has to stay readable in light mode and in dark mode, and mail apps change colors on their own.",
-        answer: "Every color is used as a pair that keeps its contrast in both modes, so text and buttons read clearly either way.",
+        problem:
+          "An email has to stay readable in light mode and in dark mode, and mail apps change colors on their own.",
+        answer:
+          "Every color is used as a pair that keeps its contrast in both modes, so text and buttons read clearly either way.",
       },
     ],
     result: "Every transactional email now looks and reads like the same product.",

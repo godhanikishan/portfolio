@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { MOTION_OK } from "@/lib/gsap";
+import { FINE_POINTER, MOTION_OK } from "@/lib/media";
 import { createFrames, FRAME_COUNT, FRAME_HEIGHT, FRAME_WIDTH, frameSrc, REST, REST_FRAME } from "./frames";
 import { followMouse, followTouch, type Turn } from "./inputs";
 import { createRenderer } from "./renderer";
@@ -27,7 +27,7 @@ export function HeadTurn({ alt }: { alt: string }) {
     const canvas = canvasRef.current;
     if (!canvas || !window.matchMedia(MOTION_OK).matches) return;
 
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const finePointer = window.matchMedia(FINE_POINTER).matches;
     const small = !finePointer || window.innerWidth < 1024;
 
     let current = REST;
