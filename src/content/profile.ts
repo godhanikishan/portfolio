@@ -93,6 +93,7 @@ export const experience: Job[] = [
     highlights: [
       "Built monetization, about to go live: a plan builder for admins' own paid plans, billing settings, and the Free, Pro and Ultra plans, wired to the payments service",
       "Built account security: email change, OTP verification, device management and remote sign-out",
+      "Redesigned notification preferences, with global and per-community settings, and built the settings page for connecting Gmail and Google Calendar",
       "Added chat and channel features: stickers in threads and drag-and-drop channel ordering",
       "Shipped 100+ transactional email templates on one shared design system",
       "Improved SEO and sharing with structured data, a sitemap, short links and rich link previews",
