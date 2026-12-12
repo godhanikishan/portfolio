@@ -158,7 +158,7 @@ export function WorkVisual({
     <div
       aria-hidden
       data-cursor={cursorLabel}
-      className={`flex items-center justify-center overflow-hidden p-6 sm:p-10 ${backdrops[slug]} ${className}`}
+      className={`work-visual flex items-center justify-center overflow-hidden p-6 sm:p-10 ${backdrops[slug]} ${className}`}
     >
       <Visual />
     </div>

@@ -59,7 +59,7 @@ export function followMouse(turn: Turn, frames: Frames, saveData: boolean): Inpu
 
 /**
  * Touch: every third frame, a one-off look to the side as a hint, then a sideways drag on `zone`
- * turns the head. A drag that starts vertically is left to the page, so scrolling still works.
+ * turns the head, and so does scrolling the hero away. A drag that starts vertically is left to the page, so scrolling still works.
  * The frames wait a moment so they do not compete with the first screen on a slow connection.
  */
 export function followTouch(turn: Turn, frames: Frames, saveData: boolean, zone: HTMLElement): Input {
@@ -106,6 +106,18 @@ export function followTouch(turn: Turn, frames: Frames, saveData: boolean, zone:
   zone.addEventListener("pointerup", onEnd);
   zone.addEventListener("pointercancel", onEnd);
 
+  // As the hero scrolls away the head turns to the left, and back again on the way up.
+  const onScroll = () => {
+    if (dragging === "yes" || !turn.isVisible()) return;
+    const progress = Math.min(1, Math.max(0, window.scrollY / (zone.clientHeight * 0.85)));
+    if (progress > 0.02) {
+      used = true;
+      loadSome();
+    }
+    if (used) turn.turnTo(REST * (1 - progress));
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
   // The hint: look left once, then come back, unless the visitor has already dragged.
   let hintBack = 0;
   const hint = window.setTimeout(() => {
@@ -122,6 +134,7 @@ export function followTouch(turn: Turn, frames: Frames, saveData: boolean, zone:
       window.clearTimeout(frameTimer);
       window.clearTimeout(hint);
       window.clearTimeout(hintBack);
+      window.removeEventListener("scroll", onScroll);
       zone.removeEventListener("pointerdown", onDown);
       zone.removeEventListener("pointermove", onMove);
       zone.removeEventListener("pointerup", onEnd);

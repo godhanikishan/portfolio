@@ -27,7 +27,7 @@ export function Work() {
 
       <ol className="space-y-3 lg:space-y-0">
         {caseStudies.map((study, index) => (
-          <li key={study.slug} className="work-card lg:sticky lg:top-24 lg:pb-3">
+          <li key={study.slug} className="work-card max-lg:motion-safe:sticky max-lg:motion-safe:top-[var(--stick,auto)] lg:sticky lg:top-24 lg:pb-3">
             <Link
               href={`/work/${study.slug}`}
               className="work-card-inner relative grid origin-top overflow-hidden rounded-[1.75rem] border border-line bg-card lg:min-h-[34rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
