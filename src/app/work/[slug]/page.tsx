@@ -59,7 +59,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
   const facts = [
     { term: "Role", detail: study.role },
-    { term: "Where", detail: "Key, a SaaS platform for communities and events" },
+    { term: "Where", detail: "Key AI, a SaaS platform for communities and events" },
     { term: "When", detail: study.period },
     { term: "Stack", detail: study.stack.join(", ") },
   ];

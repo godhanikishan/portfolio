@@ -21,7 +21,7 @@ export function Work() {
           <sup className={`${label} ml-2 align-super text-muted`}>({total})</sup>
         </h2>
         <p className="rv max-w-xs text-muted xl:text-right">
-          Three things I built at Key. The pictures are mock-ups with made-up data.
+          Three things I built at Key AI. The pictures are mock-ups with made-up data.
         </p>
       </div>
 

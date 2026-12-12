@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { label } from "@/components/ui/label";
 import { Words, words } from "@/components/words";
-import { experience, skills } from "@/content/profile";
+import { education, experience, skills } from "@/content/profile";
 
 // The name and the line under it glide right together on the active row.
 const glide = "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
@@ -176,6 +176,16 @@ export function Experience() {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Same columns as the job rows, so the degree and its years line up with the jobs above. */}
+      <div className="mt-12 px-2 sm:px-3">
+        <div className="rv grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line px-3 pt-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-x-9 sm:px-7">
+          <h3 className={`${label} col-span-2 text-muted sm:col-span-3`}>Education</h3>
+          <p className="col-start-2 text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{education.degree}</p>
+          <p className={`${label} col-start-2 text-muted sm:col-start-3 sm:text-right`}>{education.period}</p>
+          <p className="col-start-2 text-muted">{education.school}</p>
         </div>
       </div>
 
