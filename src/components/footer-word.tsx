@@ -82,11 +82,7 @@ export function FooterWord() {
           const bell = centers.map((center) => Math.exp(-((center - pointer) ** 2) / (2 * 0.16 ** 2)));
           const mean = bell.reduce((sum, value) => sum + value, 0) / (bell.length || 1);
           letters.forEach((letter, index) => {
-            const target = gsap.utils.clamp(
-              MIN_WEIGHT,
-              MAX_WEIGHT,
-              REST_WEIGHT + (bell[index] - mean) * 900 * pull,
-            );
+            const target = gsap.utils.clamp(MIN_WEIGHT, MAX_WEIGHT, REST_WEIGHT + (bell[index] - mean) * 900 * pull);
             weights[index] += (target - weights[index]) * 0.14;
             letter.style.fontWeight = weights[index].toFixed(0);
           });

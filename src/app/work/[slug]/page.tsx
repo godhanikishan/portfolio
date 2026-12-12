@@ -72,7 +72,10 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
       <main id="top" className="pt-24">
         <article id="main">
           <header className="px-5 sm:px-10">
-            <Link href="/#work" className={`${label} rv inline-flex items-center gap-2 py-2.5 text-muted hover:text-ink`}>
+            <Link
+              href="/#work"
+              className={`${label} rv inline-flex items-center gap-2 py-2.5 text-muted hover:text-ink`}
+            >
               <ArrowLeft className="size-4" aria-hidden />
               All work
             </Link>
@@ -88,7 +91,9 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           <div className="rv mt-12 px-2 sm:px-3">
             <WorkVisual slug={study.slug} className="min-h-[22rem] rounded-[1.75rem] sm:min-h-[32rem]" />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-3 sm:px-7">
-              <p className={`${label} text-muted`}>Mock-up with made-up data. The real screens belong to the company.</p>
+              <p className={`${label} text-muted`}>
+                Mock-up with made-up data. The real screens belong to the company.
+              </p>
               <Link
                 href="#try-it"
                 className="inline-flex items-center gap-2 py-2 font-semibold underline decoration-accent decoration-2 underline-offset-4"

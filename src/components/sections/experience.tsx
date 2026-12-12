@@ -138,7 +138,11 @@ export function Experience() {
                 </button>
                 {/* Small screens: the details open right under the chosen row. */}
                 {isActive ? (
-                  <ul id={`job-details-${index}`} aria-labelledby={`job-${index}`} className="space-y-2 px-3 pb-6 pt-4 text-muted lg:hidden">
+                  <ul
+                    id={`job-details-${index}`}
+                    aria-labelledby={`job-${index}`}
+                    className="space-y-2 px-3 pb-6 pt-4 text-muted lg:hidden"
+                  >
                     <Highlights items={item.highlights} dash="mt-2.5" />
                   </ul>
                 ) : null}

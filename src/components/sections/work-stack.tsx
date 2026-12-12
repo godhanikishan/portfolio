@@ -21,7 +21,11 @@ export function WorkStack() {
         if (!next) return;
         const scrollTrigger = { trigger: next, start: "top 60%", end: "top 96px", scrub: true };
         gsap.to(card.querySelector(".work-card-inner"), { scale: 0.93, ease: "none", scrollTrigger });
-        gsap.to(card.querySelector(".work-card-dim"), { opacity: 0.55, ease: "none", scrollTrigger: { ...scrollTrigger } });
+        gsap.to(card.querySelector(".work-card-dim"), {
+          opacity: 0.55,
+          ease: "none",
+          scrollTrigger: { ...scrollTrigger },
+        });
       });
     });
 
@@ -44,7 +48,13 @@ export function WorkStack() {
 
         const next = cards[index + 1];
         if (!next) return;
-        const scrollTrigger = { trigger: next, start: "top 85%", end: () => `top ${stickAt(next)}px`, scrub: 0.3, invalidateOnRefresh: true };
+        const scrollTrigger = {
+          trigger: next,
+          start: "top 85%",
+          end: () => `top ${stickAt(next)}px`,
+          scrub: 0.3,
+          invalidateOnRefresh: true,
+        };
         gsap.to(card.querySelector(".work-card-inner"), {
           scale: 0.88,
           rotate: index % 2 ? 2 : -2,
@@ -52,7 +62,11 @@ export function WorkStack() {
           ease: "none",
           scrollTrigger,
         });
-        gsap.to(card.querySelector(".work-card-dim"), { opacity: 0.6, ease: "none", scrollTrigger: { ...scrollTrigger } });
+        gsap.to(card.querySelector(".work-card-dim"), {
+          opacity: 0.6,
+          ease: "none",
+          scrollTrigger: { ...scrollTrigger },
+        });
       });
 
       return () => {

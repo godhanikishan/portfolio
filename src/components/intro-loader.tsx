@@ -159,7 +159,9 @@ export function IntroLoader() {
       <div className="intro-fade relative">
         <div className="flex items-end justify-between">
           <p className={mono + " pb-2 text-white/70"}>{profile.location}</p>
-          <p className="intro-count font-display text-[min(22vw,9rem)] font-extrabold leading-[0.8] tabular-nums">000</p>
+          <p className="intro-count font-display text-[min(22vw,9rem)] font-extrabold leading-[0.8] tabular-nums">
+            000
+          </p>
         </div>
         <div className="mt-5 h-px w-full bg-white/20">
           <div className="intro-bar h-px origin-left scale-x-0 bg-aqua-bright" />

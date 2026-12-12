@@ -12,10 +12,7 @@ export default function NotFound() {
         This page is not here.
       </h1>
       <p className="max-w-md text-lg text-muted">The link may be old, or the address may have a typo.</p>
-      <Link
-        href="/"
-        className={pill("ink", "lg", "inline-flex")}
-      >
+      <Link href="/" className={pill("ink", "lg", "inline-flex")}>
         Back to the home page
         <ArrowChip size="lg" />
       </Link>

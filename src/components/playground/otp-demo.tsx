@@ -29,9 +29,12 @@ export function OtpDemo() {
   const statusId = useId();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   // Resend cooldown: counts down one second at a time.
   useEffect(() => {
@@ -85,7 +88,10 @@ export function OtpDemo() {
     const start = failed ? 0 : index;
     const next = failed ? Array<string>(LENGTH).fill("") : [...digits];
     // Typing or pasting several digits fills forward from the starting box.
-    typed.slice(0, LENGTH - start).split("").forEach((digit, offset) => (next[start + offset] = digit));
+    typed
+      .slice(0, LENGTH - start)
+      .split("")
+      .forEach((digit, offset) => (next[start + offset] = digit));
     fill(next, start + typed.length);
   }
 
@@ -126,7 +132,13 @@ export function OtpDemo() {
         <p className="text-sm text-muted">We sent it to your new email address.</p>
       </div>
 
-      <div ref={group} role="group" aria-label="Verification code" aria-busy={status === "checking"} className={clsx("flex gap-2", failed && "shake")}>
+      <div
+        ref={group}
+        role="group"
+        aria-label="Verification code"
+        aria-busy={status === "checking"}
+        className={clsx("flex gap-2", failed && "shake")}
+      >
         {digits.map((digit, index) => (
           <input
             key={index}
@@ -156,7 +168,11 @@ export function OtpDemo() {
         role="status"
         className={clsx(
           "flex min-h-10 items-start gap-2 text-sm",
-          failed ? "text-red-700 dark:text-red-400" : status === "done" ? "text-emerald-700 dark:text-emerald-400" : "text-muted",
+          failed
+            ? "text-red-700 dark:text-red-400"
+            : status === "done"
+              ? "text-emerald-700 dark:text-emerald-400"
+              : "text-muted",
         )}
       >
         {status === "checking" ? <LoaderCircle className="mt-0.5 size-4 shrink-0 animate-spin" aria-hidden /> : null}
@@ -174,7 +190,11 @@ export function OtpDemo() {
           {resendIn > 0 ? `Resend in ${resendIn}s` : "Send a new code"}
         </button>
         {status === "done" ? (
-          <button type="button" onClick={() => reset(false)} className="text-sm font-medium underline underline-offset-4">
+          <button
+            type="button"
+            onClick={() => reset(false)}
+            className="text-sm font-medium underline underline-offset-4"
+          >
             Start over
           </button>
         ) : null}

@@ -14,8 +14,20 @@ export function ScrollScenes() {
 
     mm.add(`(max-width: 1023px) and ${MOTION_OK}`, () => {
       const hero = { trigger: "#top", start: "top top", end: "+=460", scrub: 0.3 };
-      gsap.to(".hero-name", { yPercent: 46, scale: 1.12, transformOrigin: "50% 0%", ease: "none", scrollTrigger: hero });
-      gsap.to(".hero-portrait-drift", { yPercent: 14, scale: 1.08, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { ...hero } });
+      gsap.to(".hero-name", {
+        yPercent: 46,
+        scale: 1.12,
+        transformOrigin: "50% 0%",
+        ease: "none",
+        scrollTrigger: hero,
+      });
+      gsap.to(".hero-portrait-drift", {
+        yPercent: 14,
+        scale: 1.08,
+        transformOrigin: "50% 100%",
+        ease: "none",
+        scrollTrigger: { ...hero },
+      });
 
       gsap.utils.toArray<HTMLElement>(".scene-tilt").forEach((card, index) => {
         gsap.from(card, {
@@ -41,7 +53,8 @@ export function ScrollScenes() {
       const tracks = gsap.utils.toArray<HTMLElement>(".marquee-track");
       const speed = { value: 1 };
       const settle = gsap.quickTo(speed, "value", { duration: 0.5, ease: "power2.out" });
-      const apply = () => tracks.forEach((track) => track.getAnimations().forEach((run) => run.updatePlaybackRate(speed.value)));
+      const apply = () =>
+        tracks.forEach((track) => track.getAnimations().forEach((run) => run.updatePlaybackRate(speed.value)));
       const trigger = ScrollTrigger.create({
         trigger: ".marquee",
         start: "top bottom",

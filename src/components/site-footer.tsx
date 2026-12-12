@@ -44,11 +44,7 @@ export function SiteFooter() {
             <Words tokens={closing} />
           </h2>
           <div className="rv mt-12 flex flex-wrap items-center gap-6">
-            <a
-              href={`mailto:${profile.email}`}
-              data-cursor="Say hello"
-              className={pill("paper", "lg", "inline-flex")}
-            >
+            <a href={`mailto:${profile.email}`} data-cursor="Say hello" className={pill("paper", "lg", "inline-flex")}>
               Email me
               <ArrowChip size="lg" />
             </a>

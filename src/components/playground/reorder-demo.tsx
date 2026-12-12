@@ -45,7 +45,13 @@ function Row({
       <Hash className="size-4 shrink-0 text-accent" aria-hidden />
       <span className="min-w-0 flex-1 truncate text-sm font-medium">{channel}</span>
       {/* aria-disabled, not disabled: a disabled button would drop keyboard focus when a row reaches the top or bottom. */}
-      <button type="button" onClick={() => onMove(index, -1)} aria-disabled={index === 0} aria-label={`Move ${channel} up`} className={arrow}>
+      <button
+        type="button"
+        onClick={() => onMove(index, -1)}
+        aria-disabled={index === 0}
+        aria-label={`Move ${channel} up`}
+        className={arrow}
+      >
         <ArrowUp className="size-4" aria-hidden />
       </button>
       <button
@@ -83,17 +89,24 @@ export function ReorderDemo() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="flex h-full flex-col gap-3">
-      <p className="text-sm text-muted">Drag a channel by its grip, or use its arrow buttons.</p>
-      <Reorder.Group axis="y" values={channels} onReorder={setChannels} className="space-y-2">
-        {channels.map((channel, index) => (
-          <Row key={channel} channel={channel} index={index} count={channels.length} onMove={move} onDrop={announceDrop} />
-        ))}
-      </Reorder.Group>
-      <p className="sr-only" aria-live="polite">
-        {announcement}
-      </p>
-    </div>
+      <div className="flex h-full flex-col gap-3">
+        <p className="text-sm text-muted">Drag a channel by its grip, or use its arrow buttons.</p>
+        <Reorder.Group axis="y" values={channels} onReorder={setChannels} className="space-y-2">
+          {channels.map((channel, index) => (
+            <Row
+              key={channel}
+              channel={channel}
+              index={index}
+              count={channels.length}
+              onMove={move}
+              onDrop={announceDrop}
+            />
+          ))}
+        </Reorder.Group>
+        <p className="sr-only" aria-live="polite">
+          {announcement}
+        </p>
+      </div>
     </MotionConfig>
   );
 }

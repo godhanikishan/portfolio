@@ -45,7 +45,6 @@
   --accent: #6fd0e0;
 }
 
-
 @theme inline {
   --color-bg: var(--bg);
   --color-card: var(--card);

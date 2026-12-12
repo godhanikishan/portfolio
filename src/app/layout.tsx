@@ -64,7 +64,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <noscript>
-          <style>{".js-reveal{visibility:visible!important}.rv{opacity:1!important;transform:none!important}.rw .wd{transform:none!important}"}</style>
+          <style>
+            {
+              ".js-reveal{visibility:visible!important}.rv{opacity:1!important;transform:none!important}.rw .wd{transform:none!important}"
+            }
+          </style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd }} />
         <Providers>{children}</Providers>

@@ -16,25 +16,25 @@ npm test         # unit and accessibility tests for the four demos
 
 ## Where things are
 
-| What | Where |
-| --- | --- |
-| All text: name, jobs, case studies, FAQ | `src/content/profile.ts` |
-| Colors and fonts | `src/app/globals.css` (the block at the top) |
-| Page sections, in order | `src/app/page.tsx` |
-| Case study pages | `src/app/work/[slug]/page.tsx` |
-| Playground demos | `src/components/playground/` |
-| Head-turn portrait frames | `public/turn/` (large) and `public/turn-sm/` (phones) |
-| Share image, icon, sitemap, robots | `src/app/opengraph-image.tsx`, `icon.svg`, `sitemap.ts`, `robots.ts` |
+| What                                    | Where                                                                |
+| --------------------------------------- | -------------------------------------------------------------------- |
+| All text: name, jobs, case studies, FAQ | `src/content/profile.ts`                                             |
+| Colors and fonts                        | `src/app/globals.css` (the block at the top)                         |
+| Page sections, in order                 | `src/app/page.tsx`                                                   |
+| Case study pages                        | `src/app/work/[slug]/page.tsx`                                       |
+| Playground demos                        | `src/components/playground/`                                         |
+| Head-turn portrait frames               | `public/turn/` (large) and `public/turn-sm/` (phones)                |
+| Share image, icon, sitemap, robots      | `src/app/opengraph-image.tsx`, `icon.svg`, `sitemap.ts`, `robots.ts` |
 
 To change the brand color, edit `--accent`, `--accent-glow`, `--panel-from` and `--panel-to` in `globals.css`.
 
 ## Branches and deploying
 
-| Branch | What it is |
-| --- | --- |
-| `prod` | The live site, https://kishangodhani.vercel.app. Changes arrive only by pull request from `dev`. |
-| `dev` | Work in progress. Vercel builds a preview link for every push. |
-| `feature/...`, `fix/...` | One branch per change, cut from `dev`, merged back into `dev` by pull request. |
+| Branch                   | What it is                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `prod`                   | The live site, https://kishangodhani.vercel.app. Changes arrive only by pull request from `dev`. |
+| `dev`                    | Work in progress. Vercel builds a preview link for every push.                                   |
+| `feature/...`, `fix/...` | One branch per change, cut from `dev`, merged back into `dev` by pull request.                   |
 
 Every push and pull request runs lint, type check, tests and a build (GitHub Actions). A pull request
 into `prod` can only be merged once that check passes.
