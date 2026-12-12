@@ -21,7 +21,7 @@ export function Statement() {
       </p>
 
       <p className="rv mt-12 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-        I build product UI at Key, a SaaS platform for communities and events. Before that I built client websites
+        I build product UI at Key AI, a SaaS platform for communities and events. Before that I built client websites
         at Ninegravity and Hyperlink InfoSystem.
       </p>
     </section>

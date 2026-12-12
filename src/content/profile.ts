@@ -85,7 +85,7 @@ export const skills = {
 
 export const experience: Job[] = [
   {
-    company: "Key",
+    company: "Key AI",
     role: "Frontend Developer",
     period: "Jun 2025 – Present",
     location: "Ahmedabad",
@@ -128,6 +128,12 @@ export const experience: Job[] = [
     stack: ["HTML", "CSS", "Sass", "jQuery", "Bootstrap", "Materialize CSS"],
   },
 ];
+
+export const education = {
+  degree: "Bachelor of Engineering (B.E.), Computer Science",
+  school: "Dr. Subhash Technical Campus",
+  period: "2017 – 2021",
+} as const;
 
 // The three case studies. Each has a page at /work/<slug> and a card on the home page.
 export const caseStudies: CaseStudy[] = [
