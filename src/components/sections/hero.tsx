@@ -68,7 +68,7 @@ export function Hero() {
           <div className="flex items-center justify-between gap-4">
             <a href="#top" className="hero-fade js-reveal inline-flex items-center gap-3">
               <span className="relative block size-11 overflow-hidden rounded-full border-2 border-on-accent bg-[var(--panel-to)]">
-                <Image src="/portrait-flat-black.webp" alt="" fill sizes="44px" className="object-cover object-top" />
+                <Image src="/avatar.webp" alt="" fill sizes="44px" className="object-cover object-top" />
               </span>
               <span className="text-xl font-semibold tracking-tight">Kishan</span>
             </a>
@@ -89,7 +89,8 @@ export function Hero() {
             </h1>
           </div>
 
-          <div className="hero-portrait js-reveal pointer-events-none absolute inset-x-0 bottom-0 flex h-[58%] justify-center lg:left-[20%] lg:h-[min(80%,78cqw)]">
+          {/* Set slightly below the panel edge, so no gap opens under the shoulders when the figure leans. */}
+          <div className="hero-portrait js-reveal pointer-events-none absolute inset-x-0 -bottom-5 flex h-[58%] justify-center lg:left-[28%] lg:h-[min(80%,78cqw)]">
             <div className="hero-portrait-drift relative h-full shrink-0" style={{ aspectRatio: HEAD_TURN_ASPECT }}>
               <HeadTurn alt="Portrait of Kishan Godhani" />
             </div>
